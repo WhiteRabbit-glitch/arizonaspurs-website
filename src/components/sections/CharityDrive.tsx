@@ -5,7 +5,7 @@ import { charityDriveLinks } from "@/lib/charityDrive";
 import { useCharityDriveLive } from "@/lib/useCharityDriveLive";
 import { driveFlyerSvg } from "./driveFlyerSvg";
 
-// Home page section for the Los Ojos holiday drive: the flyer, with the
+// Home page section for the Los Ojos holiday ball drive: the flyer, with the
 // drop-off details and buttons beside it. Hides itself at the end time set in
 // src/lib/charityDrive.ts.
 
@@ -35,14 +35,15 @@ export default function CharityDrive() {
             id="charity-drive-heading"
             className="font-josefin text-2xl font-bold uppercase tracking-wide text-spurs-navy sm:text-3xl md:text-4xl"
           >
-            Holiday Sports Drive
+            Holiday Ball Drive
           </h2>
           <div aria-hidden="true" className="my-6 h-px w-24 bg-gold" />
           <p className="max-w-md font-josefin text-lg leading-relaxed text-near-black">
-            Drop off new, deflated balls and other new sports gear at any
-            watch party or the box at Fibbers, and tell the staff you&apos;re
-            with Arizona Spurs. For donation tickets, show your Los Ojos email
-            receipt.
+            Drop off new, deflated balls at any watch party or the box at
+            Fibbers, and tell the staff you&apos;re with Arizona Spurs. Each
+            ball earns 1 drawing ticket. Donation tickets are only for proof
+            of a donation made to Los Ojos, so give online and show your email
+            receipt. We don&apos;t accept cash or sell tickets.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
