@@ -8,7 +8,8 @@
 // announcement disappears on time even if the page was built before then.
 //
 // Cleanup once the drive is over: delete this file, useCharityDriveLive.ts,
-// CharityDrive.tsx and HeroDriveLink.tsx in src/components/sections, the
+// CharityDrive.tsx, driveFlyerSvg.ts and HeroDriveLink.tsx in
+// src/components/sections, public/images/drive, the
 // .drive-* styles in globals.css, and their uses in page.tsx and Hero.tsx.
 
 export const CHARITY_DRIVE_ENDS_AT = Date.parse("2026-12-07T00:00:00-07:00");
