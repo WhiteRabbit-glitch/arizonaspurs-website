@@ -504,73 +504,30 @@
 }
 
 /* Los Ojos holiday drive (Dec. 2026). Remove with the drive components. */
-.drive-ticket {
+.drive-flyer {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  min-height: 9rem;
-  padding: 1.5rem 1.25rem;
-  background-color: var(--color-spurs-navy);
-  text-align: center;
-  /* Half-circle notches on both sides, like a torn raffle ticket */
-  -webkit-mask:
-    radial-gradient(circle 10px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 10px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
-  mask:
-    radial-gradient(circle 10px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle 10px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  background:
+    radial-gradient(ellipse at 78% 42%, #1a3280 0%, transparent 60%),
+    linear-gradient(160deg, var(--color-spurs-navy) 0%, var(--color-deep-navy) 100%);
+  box-shadow: 0 28px 56px -28px rgba(10, 21, 53, 0.55);
 }
 
-.drive-ticket::after {
+/* Art deco double frame, like a printed poster */
+.drive-flyer::before,
+.drive-flyer::after {
   content: "";
   position: absolute;
-  inset: 0.5rem 1rem;
-  border: 1px dashed rgba(179, 163, 105, 0.45);
   pointer-events: none;
 }
 
-.drive-cta-primary,
-.drive-cta-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 52px;
-  padding-inline: 2rem;
-  font-family: var(--font-josefin), Georgia, serif;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+.drive-flyer::before {
+  inset: 12px;
+  border: 1px solid rgba(179, 163, 105, 0.55);
 }
 
-.drive-cta-primary {
-  background-color: var(--color-spurs-navy);
-  color: #ffffff;
-}
-
-.drive-cta-primary:hover {
-  background-color: var(--color-deep-navy);
-}
-
-.drive-cta-secondary {
-  border: 1px solid var(--color-spurs-navy);
-  color: var(--color-spurs-navy);
-}
-
-.drive-cta-secondary:hover {
-  background-color: var(--color-spurs-navy);
-  color: #ffffff;
-}
-
-.drive-cta-primary:focus-visible,
-.drive-cta-secondary:focus-visible {
-  outline: 2px solid var(--color-spurs-navy);
-  outline-offset: 4px;
+.drive-flyer::after {
+  inset: 18px;
+  border: 1px solid rgba(179, 163, 105, 0.22);
 }
 
 /* Footer links */
