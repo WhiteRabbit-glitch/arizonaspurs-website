@@ -504,8 +504,7 @@
 }
 
 /* Los Ojos holiday drive (Dec. 2026). Remove with the drive components. */
-.drive-cta-primary,
-.drive-cta-secondary {
+.drive-cta-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -518,9 +517,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: background-color 150ms ease-out, color 150ms ease-out;
-}
-
-.drive-cta-primary {
   background-color: var(--color-spurs-navy);
   color: #ffffff;
 }
@@ -529,18 +525,7 @@
   background-color: var(--color-deep-navy);
 }
 
-.drive-cta-secondary {
-  border: 1px solid var(--color-spurs-navy);
-  color: var(--color-spurs-navy);
-}
-
-.drive-cta-secondary:hover {
-  background-color: var(--color-spurs-navy);
-  color: #ffffff;
-}
-
-.drive-cta-primary:focus-visible,
-.drive-cta-secondary:focus-visible {
+.drive-cta-primary:focus-visible {
   outline: 2px solid var(--color-spurs-navy);
   outline-offset: 4px;
 }

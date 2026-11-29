@@ -1,4 +1,4 @@
-// Holiday sports equipment drive for Los Ojos De La Familia Arizona, run with
+// Holiday ball drive for Los Ojos De La Familia Arizona, run with
 // Fibber Magee's. The drawing is at the North London Derby watch party on
 // Sunday, Dec. 6, 2026.
 //
