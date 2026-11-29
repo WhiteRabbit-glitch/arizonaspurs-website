@@ -3,6 +3,8 @@ import { Limelight, Josefin_Sans } from "next/font/google";
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
 import CookieBanner from "@/components/layout/CookieBanner";
+import CharityDriveBar from "@/components/sections/CharityDriveBar";
+import { isCharityDriveLive } from "@/lib/charityDrive";
 import "./globals.css";
 
 const limelight = Limelight({
@@ -109,6 +111,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <NavBar />
+        {isCharityDriveLive() && <CharityDriveBar />}
         {children}
         <Footer />
         <CookieBanner />
