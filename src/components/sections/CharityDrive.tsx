@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { charityDriveLinks } from "@/lib/charityDrive";
 import { useCharityDriveLive } from "@/lib/useCharityDriveLive";
@@ -8,11 +7,16 @@ import { useCharityDriveLive } from "@/lib/useCharityDriveLive";
 // Home page section for the Los Ojos holiday drive. Hides itself at the end
 // time set in src/lib/charityDrive.ts.
 
-const ticketTiers = [
-  { give: "Each deflated ball", get: "1 ticket" },
-  { give: "$25 donation", get: "3 tickets" },
-  { give: "$50 donation", get: "10 tickets" },
-  { give: "$100 donation", get: "25 tickets" },
+const matchdays = [
+  { weekday: "Thu", weekdayLong: "Thursday", day: "3", title: "Spurs vs Fulham", detail: "Watch party, 1:00 PM", drawing: false },
+  { weekday: "Sun", weekdayLong: "Sunday", day: "6", title: "Spurs vs Arsenal", detail: "Watch party, 9:30 AM", drawing: true },
+];
+
+const tickets = [
+  { count: "1", label: "ticket", for: "for each deflated ball" },
+  { count: "3", label: "tickets", for: "for a $25 donation" },
+  { count: "10", label: "tickets", for: "for a $50 donation" },
+  { count: "25", label: "tickets", for: "for a $100 donation" },
 ];
 
 export default function CharityDrive() {
@@ -23,116 +27,152 @@ export default function CharityDrive() {
     <section
       id="charity-drive"
       aria-labelledby="charity-drive-heading"
-      className="scroll-mt-16 bg-deep-navy px-6 py-24"
+      className="scroll-mt-16 bg-white px-6 py-24"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="divider-ornamental mb-16" aria-hidden="true">
-          <span>◆</span>
-        </div>
 
-        <div className="mb-16 flex flex-col items-center text-center">
-          <p className="section-label mb-6 justify-center text-white/70">
-            Community Giving
+        {/* Heading */}
+        <div className="mx-auto mb-16 flex max-w-2xl flex-col items-center text-center">
+          <p className="section-label mb-6 justify-center text-spurs-navy/70">
+            Through Sunday, Dec. 6
           </p>
           <h2
             id="charity-drive-heading"
-            className="font-josefin text-3xl font-700 uppercase tracking-wide text-white md:text-4xl"
+            className="font-limelight text-4xl uppercase tracking-wide text-spurs-navy md:text-5xl"
           >
             Holiday Sports Drive
           </h2>
           <div aria-hidden="true" className="my-8 h-px w-24 bg-gold" />
-          <p className="max-w-2xl font-josefin text-base leading-relaxed tracking-wide text-white/80">
-            We&apos;re teaming up with Fibber Magee&apos;s to collect new sports
-            equipment for Los Ojos De La Familia Arizona. We&apos;re asking for
-            gear that helps families get outside, play and spend time together
-            with their kids.
+          <p className="font-josefin text-lg leading-relaxed text-near-black">
+            Bring new sports equipment to Fibber Magee&apos;s for Los Ojos De La
+            Familia Arizona and get tickets for our big-prize drawing on derby
+            day. We&apos;re asking for gear that helps families get outside, play
+            and spend time together with their kids.
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          <article className="value-card">
-            <span aria-hidden="true" className="value-card-number">I</span>
-            <div className="value-card-rule" aria-hidden="true" />
-            <h3 className="value-card-title">Drop It Off</h3>
-            <p className="value-card-body">
-              Bring new sports equipment to our watch parties at Fibber
-              Magee&apos;s on Thursday, Dec. 3 and Sunday, Dec. 6. On other
-              days, leave it in the donation box at Fibbers and tell the staff
-              you&apos;re with Arizona Spurs.
-            </p>
-            <p className="value-card-body">
-              Kickoff times are on our{" "}
-              <Link
-                href="/events"
-                className="font-semibold text-spurs-navy underline underline-offset-4 hover:no-underline"
-              >
-                events page
-              </Link>
-              .
-            </p>
-          </article>
+        <div className="grid gap-12 md:grid-cols-2 md:gap-16">
 
-          <article className="value-card">
-            <span aria-hidden="true" className="value-card-number">II</span>
-            <div className="value-card-rule" aria-hidden="true" />
-            <h3 className="value-card-title">Get Drawing Tickets</h3>
-            <ul className="flex flex-col divide-y divide-spurs-navy/10" role="list">
-              {ticketTiers.map((tier) => (
+          {/* Where and when */}
+          <div>
+            <h3 className="font-josefin text-xl font-bold uppercase tracking-wide text-spurs-navy">
+              Drop it off at Fibbers
+            </h3>
+            <p className="mt-2 font-josefin text-base text-near-black/80">
+              1989 W. Elliot Road, Chandler
+            </p>
+
+            <ul className="mt-6 border-t border-spurs-navy/15" role="list">
+              {matchdays.map((m) => (
                 <li
-                  key={tier.give}
-                  className="flex items-baseline justify-between gap-4 py-2 font-josefin text-base text-near-black"
+                  key={m.day}
+                  className="flex items-center gap-6 border-b border-spurs-navy/15 py-5"
                 >
-                  <span>{tier.give}</span>
-                  <span className="font-bold text-spurs-navy">{tier.get}</span>
+                  <div className="w-16 shrink-0 text-center" aria-hidden="true">
+                    <p className="font-josefin text-xs uppercase tracking-[0.2em] text-spurs-navy/70">
+                      {m.weekday}
+                    </p>
+                    <p className="font-limelight text-5xl leading-none text-spurs-navy">
+                      {m.day}
+                    </p>
+                    <p className="font-josefin text-xs uppercase tracking-[0.2em] text-spurs-navy/70">
+                      Dec
+                    </p>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="sr-only">{m.weekdayLong}, December {m.day}:</p>
+                    <p className="font-josefin text-lg font-bold uppercase tracking-wide text-spurs-navy">
+                      {m.title}
+                    </p>
+                    <p className="font-josefin text-base text-near-black/80">
+                      {m.detail}
+                    </p>
+                    {m.drawing && (
+                      <span className="mt-2 inline-block border border-gold px-3 py-1 font-josefin text-xs font-semibold uppercase tracking-[0.2em] text-spurs-navy">
+                        Drawing day
+                      </span>
+                    )}
+                  </div>
+                </li>
+              ))}
+              <li className="flex items-center gap-6 border-b border-spurs-navy/15 py-5">
+                <div className="w-16 shrink-0 text-center" aria-hidden="true">
+                  <p className="font-josefin text-xs uppercase tracking-[0.2em] text-spurs-navy/70">
+                    Any
+                  </p>
+                  <p className="font-josefin text-lg font-bold uppercase tracking-wide text-spurs-navy">
+                    Day
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="font-josefin text-lg font-bold uppercase tracking-wide text-spurs-navy">
+                    Between matchdays
+                  </p>
+                  <p className="font-josefin text-base text-near-black/80">
+                    Use the donation box at Fibbers and tell the staff
+                    you&apos;re with Arizona Spurs.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          {/* Tickets */}
+          <div>
+            <h3 className="font-josefin text-xl font-bold uppercase tracking-wide text-spurs-navy">
+              Earn drawing tickets
+            </h3>
+            <p className="mt-2 font-josefin text-base text-near-black/80">
+              Prizes include a personalized kit from Arizona Spurs and a basket
+              from Fibber Magee&apos;s.
+            </p>
+
+            <ul className="mt-6 grid grid-cols-2 gap-4" role="list">
+              {tickets.map((t) => (
+                <li key={t.for} className="drive-ticket">
+                  <span className="font-limelight text-5xl leading-none text-gold">
+                    {t.count}
+                  </span>
+                  <span className="font-josefin text-xs font-semibold uppercase tracking-[0.2em] text-white">
+                    {t.label}
+                  </span>
+                  <span className="font-josefin text-sm text-white/80">
+                    {t.for}
+                  </span>
                 </li>
               ))}
             </ul>
-            <p className="value-card-body">
-              Donate on the Los Ojos website, then show your email receipt to a
-              board member on matchday or to the Fibbers staff.
-            </p>
-          </article>
 
-          <article className="value-card">
-            <span aria-hidden="true" className="value-card-number">III</span>
-            <div className="value-card-rule" aria-hidden="true" />
-            <h3 className="value-card-title">The Drawing</h3>
-            <p className="value-card-body">
-              We&apos;ll hold the drawing at the North London Derby watch party
-              on Sunday, Dec. 6. Prizes come from Fibber Magee&apos;s and
-              Arizona Spurs, including a personalized kit.
+            <p className="mt-6 font-josefin text-base text-near-black/80">
+              For donation tickets, give online to Los Ojos, then show your email
+              receipt to a board member on matchday or to the Fibbers staff. Los
+              Ojos is a 501(c)(3) charity, so your donation may be tax-deductible.
             </p>
-          </article>
+          </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center text-center">
-          <p className="max-w-2xl font-josefin text-base leading-relaxed tracking-wide text-white/80">
-            Los Ojos De La Familia Arizona is a 501(c)(3) charity, and your
-            donation may be tax-deductible. Want to do more? Los Ojos also needs
-            volunteers this December.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href={charityDriveLinks.donate}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-cta-primary gap-2"
-            >
-              Donate to Los Ojos
-              <ExternalLink size={16} aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-            <a
-              href={charityDriveLinks.volunteer}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-cta-secondary gap-2"
-            >
-              Volunteer
-              <ExternalLink size={16} aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </div>
+        {/* Actions */}
+        <div className="mt-16 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href={charityDriveLinks.donate}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="drive-cta-primary"
+          >
+            Donate to Los Ojos
+            <ExternalLink size={16} aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href={charityDriveLinks.volunteer}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="drive-cta-secondary"
+          >
+            Volunteer in December
+            <ExternalLink size={16} aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </section>

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import HeroDriveLink from "@/components/sections/HeroDriveLink";
+import { isCharityDriveLive } from "@/lib/charityDrive";
 
 // The entrance fade is CSS (.fade-up in globals.css), not Framer Motion, so the
 // headline is in the first paint instead of waiting hidden for JavaScript.
@@ -74,6 +76,13 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center px-6 py-24 text-center">
+
+        {/* Los Ojos holiday drive link, through Dec. 6, 2026 */}
+        {isCharityDriveLive() && (
+          <div {...fadeUp(0)} className="fade-up">
+            <HeroDriveLink />
+          </div>
+        )}
 
         {/* Section label */}
         <div {...fadeUp(0)} className="fade-up">
