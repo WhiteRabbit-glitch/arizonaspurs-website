@@ -4,10 +4,9 @@ import NextMatch from "@/components/sections/NextMatch";
 import Partners from "@/components/sections/Partners";
 import NewsletterCTA from "@/components/sections/NewsletterCTA";
 import { fetchNextMatch } from "@/lib/gcal";
-import { fallbackMatch } from "@/lib/match";
 
 export default async function Home() {
-  const match = (await fetchNextMatch()) ?? fallbackMatch;
+  const match = await fetchNextMatch();
 
   return (
     <main id="main-content">

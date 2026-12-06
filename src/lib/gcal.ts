@@ -3,27 +3,76 @@ import { WATCH_PARTY_VENUE, type Match } from "./match";
 const CALENDAR_ID = process.env.NEXT_PUBLIC_GOOGLE_CALENDAR_ID;
 const API_KEY = process.env.GOOGLE_CALENDAR_API_KEY;
 
+// Arizona does not observe daylight saving time, so the offset is fixed.
+const ARIZONA_OFFSET = "-07:00";
+
 // Watch party events can use our short format for richer hero display:
 //   Title:    "Spurs vs Arsenal — Premier League"
 // The event's location is ignored for the venue: the watch party is always
 // at Fibber Magee's (see WATCH_PARTY_VENUE), even for away fixtures whose
 // calendar location is the other team's stadium.
-// Standard THFC fixture titles ("Brentford v Tottenham Hotspur") are
-// also detected automatically — competition is inferred from the title.
+// Standard THFC fixture titles are also detected automatically:
+//   "⚽️ Hull City v Tottenham Hotspur"
+//   "⚽️ English League Cup: Liverpool v Tottenham Hotspur"
+// For these, the competition comes from the event description, whose first
+// segment names it ("Premier League | Watch live on…").
 
-function inferCompetition(title: string): string {
-  if (/carabao|efl cup|league cup/i.test(title)) return "Carabao Cup";
-  if (/fa cup/i.test(title)) return "FA Cup";
-  if (/champions league|ucl/i.test(title)) return "Champions League";
-  if (/europa|uel/i.test(title)) return "Europa League";
-  if (/conference/i.test(title)) return "Conference League";
-  if (/friendly|preseason|pre.season|tour/i.test(title)) return "Preseason Friendly";
-  return "Premier League";
+// Our display names for competitions the club calendar spells differently.
+const KNOWN_COMPETITIONS: [RegExp, string][] = [
+  [/carabao|efl cup|league cup/i, "Carabao Cup"],
+  [/fa cup/i, "FA Cup"],
+  [/champions league|\bucl\b/i, "Champions League"],
+  [/europa|\buel\b/i, "Europa League"],
+  [/conference league/i, "Conference League"],
+  [/friendly|pre-?season/i, "Preseason Friendly"],
+];
+
+function knownCompetition(text: string): string | null {
+  for (const [pattern, name] of KNOWN_COMPETITIONS) {
+    if (pattern.test(text)) return name;
+  }
+  return null;
 }
 
-function parseEvent(event: GoogleCalendarEvent): Match | null {
+// First segment of the description, e.g. "Premier League" or
+// "2026 Sydney Super Cup". Returns null when the description has no
+// short leading label.
+function competitionFromDescription(description?: string): string | null {
+  if (!description) return null;
+  const firstLine = description
+    .replace(/<[^>]*>/g, " ")
+    .split(/\r?\n/)[0]
+    .split("|")[0]
+    .trim();
+  if (!firstLine || firstLine.length > 40) return null;
+  return firstLine;
+}
+
+function competitionFor(title: string, description?: string): string {
+  const fromDescription = competitionFromDescription(description);
+  if (fromDescription) return knownCompetition(fromDescription) ?? fromDescription;
+  return knownCompetition(title) ?? "Premier League";
+}
+
+// "⚽️ English League Cup: Liverpool v Tottenham Hotspur"
+//   -> "⚽️ Liverpool v Tottenham Hotspur"
+// Keeps the leading emoji so cup ties read like league fixtures.
+function stripCompetitionPrefix(title: string): string {
+  const m = title.match(/^([^\p{L}\p{N}]*)[^:]*:\s*(.+\s+vs?\.?\s+.+)$/u);
+  return m ? m[1] + m[2] : title;
+}
+
+// All-day events carry a bare date ("2026-12-14"). Read it as an Arizona
+// date, not midnight UTC, so it doesn't show as the evening before.
+function eventStart(start: GoogleCalendarEvent["start"]): { iso: string; allDay: boolean } {
+  if (start.dateTime) return { iso: start.dateTime, allDay: false };
+  if (start.date) return { iso: `${start.date}T00:00:00${ARIZONA_OFFSET}`, allDay: true };
+  return { iso: "", allDay: false };
+}
+
+export function parseEvent(event: GoogleCalendarEvent): Match | null {
   const raw = (event.summary ?? "").trim();
-  const date = event.start.dateTime ?? event.start.date ?? "";
+  const { iso: date, allDay } = eventStart(event.start);
   const venueLabel = WATCH_PARTY_VENUE.label;
   const venueUrl = WATCH_PARTY_VENUE.url;
 
@@ -32,25 +81,32 @@ function parseEvent(event: GoogleCalendarEvent): Match | null {
   if (dashParts.length >= 2) {
     const m = dashParts[0].match(/^Spurs\s+vs\s+(.+)$/i);
     if (m) {
-      return { opponent: m[1].trim(), competition: dashParts[1].trim(), date, venueLabel, venueUrl };
+      return { opponent: m[1].trim(), competition: dashParts[1].trim(), date, allDay, venueLabel, venueUrl };
     }
   }
 
   // THFC fixture format: "Brentford v Tottenham Hotspur" or "Tottenham Hotspur vs Chelsea"
-  const fixtureMatch = raw.match(/^(.+?)\s+vs?\.?\s+(.+)$/i);
+  const fixtureMatch = stripCompetitionPrefix(raw).match(/^(.+?)\s+vs?\.?\s+(.+)$/i);
   if (fixtureMatch) {
     const [, a, b] = fixtureMatch;
     const isTottenham = (s: string) => /tottenham|^spurs$/i.test(s.trim());
     const opponent = isTottenham(a) ? b.trim() : isTottenham(b) ? a.trim() : null;
     if (opponent) {
-      return { opponent, competition: inferCompetition(raw), date, venueLabel, venueUrl };
+      return {
+        opponent,
+        competition: competitionFor(raw, event.description),
+        date,
+        allDay,
+        venueLabel,
+        venueUrl,
+      };
     }
   }
 
   return null;
 }
 
-export async function fetchNextMatch(): Promise<Match | null> {
+async function fetchEvents(maxResults: number): Promise<GoogleCalendarEvent[] | null> {
   if (!CALENDAR_ID || !API_KEY) return null;
 
   const now = new Date().toISOString();
@@ -58,15 +114,25 @@ export async function fetchNextMatch(): Promise<Match | null> {
     `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events` +
     `?key=${API_KEY}` +
     `&timeMin=${encodeURIComponent(now)}` +
-    `&maxResults=20` +
+    `&maxResults=${maxResults}` +
     `&orderBy=startTime` +
     `&singleEvents=true`;
 
-  const res = await fetch(url, { next: { revalidate: 3600 } });
-  if (!res.ok) return null;
+  // A network failure should leave the page showing its empty state,
+  // not fail the whole render.
+  try {
+    const res = await fetch(url, { next: { revalidate: 3600 } });
+    if (!res.ok) return null;
+    const data: GoogleCalendarResponse = await res.json();
+    return data.items ?? [];
+  } catch {
+    return null;
+  }
+}
 
-  const data: GoogleCalendarResponse = await res.json();
-  for (const event of data.items ?? []) {
+export async function fetchNextMatch(): Promise<Match | null> {
+  const items = await fetchEvents(20);
+  for (const event of items ?? []) {
     const match = parseEvent(event);
     if (match) return match;
   }
@@ -83,34 +149,24 @@ export type CalendarEvent = {
 };
 
 export async function fetchUpcomingMatches(limit = 40): Promise<CalendarEvent[]> {
-  if (!CALENDAR_ID || !API_KEY) return [];
-
-  const now = new Date().toISOString();
-  const url =
-    `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events` +
-    `?key=${API_KEY}` +
-    `&timeMin=${encodeURIComponent(now)}` +
-    `&maxResults=${limit}` +
-    `&orderBy=startTime` +
-    `&singleEvents=true`;
-
-  const res = await fetch(url, { next: { revalidate: 3600 } });
-  if (!res.ok) return [];
-
-  const data: GoogleCalendarResponse = await res.json();
-  return (data.items ?? []).map((e) => ({
-    id: e.id ?? `${e.start.dateTime ?? e.start.date}-${e.summary}`,
-    title: e.summary ?? "Spurs Match",
-    start: e.start.dateTime ?? e.start.date ?? "",
-    end: e.end?.dateTime ?? e.end?.date ?? null,
-    location: e.location ?? null,
-    allDay: !e.start.dateTime,
-  }));
+  const items = await fetchEvents(limit);
+  return (items ?? []).map((e) => {
+    const { iso, allDay } = eventStart(e.start);
+    return {
+      id: e.id ?? `${e.start.dateTime ?? e.start.date}-${e.summary}`,
+      title: e.summary ?? "Spurs Match",
+      start: iso,
+      end: e.end?.dateTime ?? e.end?.date ?? null,
+      location: e.location ?? null,
+      allDay,
+    };
+  });
 }
 
-type GoogleCalendarEvent = {
+export type GoogleCalendarEvent = {
   id?: string;
   summary?: string;
+  description?: string;
   location?: string;
   start: { dateTime?: string; date?: string };
   end?: { dateTime?: string; date?: string };
