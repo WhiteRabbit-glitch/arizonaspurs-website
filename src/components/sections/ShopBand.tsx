@@ -9,13 +9,13 @@ export default function ShopBand() {
   return (
     <section aria-labelledby="shop-band-heading" className="bg-white px-6 py-16 md:py-20">
       <div className="mx-auto grid max-w-[1000px] grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
-        <div className="mx-auto w-full max-w-[280px] md:max-w-none">
+        <div className="mx-auto w-full max-w-[160px] md:max-w-[260px]">
           <Image
             src="/announcement-assets/arizona-spurs-limited-run-shirt.jpg"
             alt="Navy limited-run Arizona Spurs T-shirt with the club crest on the front and To Dare Is To Do on the back"
             width={973}
             height={1406}
-            sizes="(min-width: 768px) 360px, 280px"
+            sizes="(min-width: 768px) 260px, 160px"
             className="h-auto w-full"
           />
         </div>
