@@ -1,11 +1,13 @@
-import type { Match } from "./match";
+import { WATCH_PARTY_VENUE, type Match } from "./match";
 
 const CALENDAR_ID = process.env.NEXT_PUBLIC_GOOGLE_CALENDAR_ID;
 const API_KEY = process.env.GOOGLE_CALENDAR_API_KEY;
 
 // Watch party events can use our short format for richer hero display:
 //   Title:    "Spurs vs Arsenal — Premier League"
-//   Location: "Fibbers Irish Pub, Chandler AZ"
+// The event's location is ignored for the venue: the watch party is always
+// at Fibber Magee's (see WATCH_PARTY_VENUE), even for away fixtures whose
+// calendar location is the other team's stadium.
 // Standard THFC fixture titles ("Brentford v Tottenham Hotspur") are
 // also detected automatically — competition is inferred from the title.
 
@@ -22,8 +24,8 @@ function inferCompetition(title: string): string {
 function parseEvent(event: GoogleCalendarEvent): Match | null {
   const raw = (event.summary ?? "").trim();
   const date = event.start.dateTime ?? event.start.date ?? "";
-  const venueLabel = event.location ?? "Fibbers Irish Pub, Chandler AZ";
-  const venueUrl = `https://maps.google.com/?q=${encodeURIComponent(venueLabel)}`;
+  const venueLabel = WATCH_PARTY_VENUE.label;
+  const venueUrl = WATCH_PARTY_VENUE.url;
 
   // Our watch party format: "Spurs vs Arsenal — Premier League"
   const dashParts = raw.split(" — ");
