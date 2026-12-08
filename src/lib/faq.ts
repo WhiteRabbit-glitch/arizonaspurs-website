@@ -23,7 +23,7 @@ export const faqCategories: FAQCategory[] = [
       {
         question: "Where can I watch Tottenham in the Phoenix area?",
         answer:
-          "We watch Tottenham Hotspur matches at Fibbers Irish Pub, 1989 W Elliot Rd, Chandler, AZ 85224. It's been our permanent home since the 2016/17 season.",
+          "We watch Tottenham Hotspur matches at Fibber Magee's Pub, 1989 W Elliot Rd, Chandler, AZ 85224. It's been our permanent home since the 2016/17 season.",
       },
       {
         question: "What time do doors open?",
