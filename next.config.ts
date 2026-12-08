@@ -46,6 +46,12 @@ const nextConfig: NextConfig = {
     // 1x and 2x, 480 is the hero figure on phones, 900 is the About photo.
     imageSizes: [32, 48, 64, 96, 128, 256, 288, 384, 480, 576],
     deviceSizes: [640, 750, 828, 900, 1080, 1200, 1920, 2048, 3840],
+    // Product photos on the Shop page come from the club's Swagsta store.
+    // They are fetched and resized by the image optimizer, so the browser
+    // still loads them from this site and the CSP needs no change.
+    remotePatterns: [
+      { protocol: "https", hostname: "swagsta.com", pathname: "/cdn/shop/files/**" },
+    ],
   },
   async headers() {
     return [

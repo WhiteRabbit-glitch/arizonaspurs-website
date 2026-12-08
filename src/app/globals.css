@@ -503,6 +503,34 @@
   outline-offset: 4px;
 }
 
+/* Shop buttons on light backgrounds (navy fill). Used by the home shop band
+   and the Shop page. */
+.shop-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding-inline: 2rem;
+  font-family: var(--font-josefin), Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+  background-color: var(--color-spurs-navy);
+  color: #ffffff;
+}
+
+.shop-cta:hover {
+  background-color: var(--color-deep-navy);
+}
+
+.shop-cta:focus-visible {
+  outline: 2px solid var(--color-spurs-navy);
+  outline-offset: 4px;
+}
+
 /* Footer links */
 .footer-link {
   font-family: var(--font-josefin), Georgia, serif;

@@ -10,6 +10,7 @@ const navLinks = [
   { label: "About", href: "/about" },
   { label: "Events", href: "/events" },
   { label: "Partners", href: "/partners" },
+  { label: "Shop", href: "/shop" },
   { label: "Newsletter", href: "/newsletter" },
   { label: "FAQ", href: "/faq" },
 ];
@@ -94,6 +95,16 @@ export default function NavBar() {
                   </Link>
                 </li>
               ))}
+              {/* Desktop shows Join the Club as a header button; phones get it here */}
+              <li className="pt-4">
+                <Link
+                  href="/join"
+                  className="nav-cta w-full"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Join the Club
+                </Link>
+              </li>
             </ul>
           </motion.div>
         )}

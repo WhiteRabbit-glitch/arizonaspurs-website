@@ -1,4 +1,5 @@
 import Hero from "@/components/sections/Hero";
+import ShopBand from "@/components/sections/ShopBand";
 import CoreValues from "@/components/sections/CoreValues";
 import NextMatch from "@/components/sections/NextMatch";
 import Partners from "@/components/sections/Partners";
@@ -11,6 +12,7 @@ export default async function Home() {
   return (
     <main id="main-content">
       <Hero />
+      <ShopBand />
       <CoreValues />
       <NextMatch match={match} />
       <Partners />

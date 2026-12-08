@@ -31,7 +31,7 @@ export default function EventsHero({ match }: { match: Match | null }) {
 
         {/* Page label */}
         <p {...fadeUp(0)} className="fade-up fade-up-sm section-label mb-6 justify-center text-white/50">
-          Fibbers Irish Pub · Chandler, AZ
+          Fibber Magee&apos;s · Chandler, AZ
         </p>
 
         {/* Page heading */}
