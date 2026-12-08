@@ -3,7 +3,6 @@ import EventsHero from "@/components/sections/EventsHero";
 import MatchSchedule from "@/components/sections/MatchSchedule";
 import VenueInfo from "@/components/sections/VenueInfo";
 import { fetchNextMatch, fetchUpcomingMatches } from "@/lib/gcal";
-import { fallbackMatch } from "@/lib/match";
 
 export async function generateMetadata(
   _props: unknown,
@@ -24,16 +23,18 @@ export async function generateMetadata(
 
 export default async function EventsPage() {
   const [match, events] = await Promise.all([
-    fetchNextMatch().then((m) => m ?? fallbackMatch),
+    fetchNextMatch(),
     fetchUpcomingMatches(),
   ]);
 
-  const eventSchema = {
+  // Only describe a real fixture to search engines; with no match from the
+  // calendar there is no event to list.
+  const eventSchema = match && {
     "@context": "https://schema.org",
     "@type": "SocialEvent",
     name: `Spurs Watch Party — ${match.opponent}`,
     description: `Arizona Spurs watch party for Tottenham Hotspur vs ${match.opponent} (${match.competition}). Join us at Fibber Magee's Pub in Chandler, AZ.`,
-    startDate: match.date,
+    startDate: match.allDay ? match.date.slice(0, 10) : match.date,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
@@ -59,10 +60,12 @@ export default async function EventsPage() {
 
   return (
     <main id="main-content">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
-      />
+      {eventSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
+        />
+      )}
       <EventsHero match={match} />
       <MatchSchedule events={events} />
       <VenueInfo />

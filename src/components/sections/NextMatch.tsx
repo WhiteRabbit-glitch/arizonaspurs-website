@@ -4,24 +4,27 @@ import Link from "next/link";
 import { useReducedMotion, motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import type { Match } from "@/lib/match";
+import { WATCH_PARTY_VENUE, type Match } from "@/lib/match";
 
-function formatMatchDate(isoString: string) {
+function formatMatchDate(isoString: string, allDay: boolean) {
   const date = new Date(isoString);
   return {
     day: date.toLocaleDateString("en-US", { weekday: "long", timeZone: "America/Phoenix" }),
     date: date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Phoenix" }),
-    time: date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short", timeZone: "America/Phoenix" }),
-    iso: isoString,
+    // An all-day calendar entry has no kickoff time yet, so show the date only.
+    time: allDay
+      ? null
+      : date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short", timeZone: "America/Phoenix" }),
+    iso: allDay ? isoString.slice(0, 10) : isoString,
   };
 }
 
-export default function NextMatch({ match }: { match: Match }) {
+export default function NextMatch({ match }: { match: Match | null }) {
   const prefersReducedMotion = useReducedMotion();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
-  const { day, date, time, iso } = formatMatchDate(match.date);
+  const when = match ? formatMatchDate(match.date, match.allDay) : null;
 
   return (
     <section
@@ -46,43 +49,59 @@ export default function NextMatch({ match }: { match: Match }) {
           </p>
         </motion.div>
 
-        {/* Fixture */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55, delay: 0.1 }}
-          className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-center md:gap-10"
-        >
-          {/* Home — Tottenham Hotspur */}
-          <span className="font-limelight text-3xl uppercase tracking-wide text-white md:text-4xl">
-            Tottenham Hotspur
-          </span>
+        {match && when ? (
+          <>
+            {/* Fixture */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.55, delay: 0.1 }}
+              className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-center md:gap-10"
+            >
+              {/* Home — Tottenham Hotspur */}
+              <span className="font-limelight text-3xl uppercase tracking-wide text-white md:text-4xl">
+                Tottenham Hotspur
+              </span>
 
-          {/* VS divider */}
-          <span
-            aria-hidden="true"
-            className="font-josefin text-sm font-600 uppercase tracking-[0.25em] text-gold"
+              {/* VS divider */}
+              <span
+                aria-hidden="true"
+                className="font-josefin text-sm font-600 uppercase tracking-[0.25em] text-gold"
+              >
+                vs
+              </span>
+
+              {/* Opponent */}
+              <span className="font-limelight text-3xl uppercase tracking-wide text-white md:text-4xl">
+                {match.opponent}
+              </span>
+            </motion.div>
+
+            {/* Competition badge */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
+              animate={inView ? { opacity: 1 } : {}}
+              transition={{ duration: 0.4, delay: 0.2 }}
+              className="mt-6 flex justify-center"
+            >
+              <span className="border border-gold/40 px-4 py-1 font-josefin text-xs uppercase tracking-[0.2em] text-gold">
+                {match.competition}
+              </span>
+            </motion.div>
+          </>
+        ) : (
+          /* No match from the calendar (off-season or calendar unreachable) */
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="text-center"
           >
-            vs
-          </span>
-
-          {/* Opponent */}
-          <span className="font-limelight text-3xl uppercase tracking-wide text-white md:text-4xl">
-            {match.opponent}
-          </span>
-        </motion.div>
-
-        {/* Competition badge */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.4, delay: 0.2 }}
-          className="mt-6 flex justify-center"
-        >
-          <span className="border border-gold/40 px-4 py-1 font-josefin text-xs uppercase tracking-[0.2em] text-gold">
-            {match.competition}
-          </span>
-        </motion.div>
+            <p className="font-limelight text-3xl uppercase tracking-wide text-white md:text-4xl">
+              Next match coming soon
+            </p>
+          </motion.div>
+        )}
 
         {/* Gold rule */}
         <motion.div
@@ -100,22 +119,27 @@ export default function NextMatch({ match }: { match: Match }) {
           transition={{ duration: 0.5, delay: 0.35 }}
           className="flex flex-col items-center gap-3 text-center"
         >
-          <p className="font-josefin text-sm font-600 uppercase tracking-[0.15em] text-white/60">
-            {day}
-          </p>
-          <time
-            dateTime={iso}
-            className="font-josefin text-xl font-700 uppercase tracking-wide text-white"
-          >
-            {date} &nbsp;·&nbsp; {time}
-          </time>
+          {when && (
+            <>
+              <p className="font-josefin text-sm font-600 uppercase tracking-[0.15em] text-white/60">
+                {when.day}
+              </p>
+              <time
+                dateTime={when.iso}
+                className="font-josefin text-xl font-700 uppercase tracking-wide text-white"
+              >
+                {when.date}
+                {when.time && <> &nbsp;·&nbsp; {when.time}</>}
+              </time>
+            </>
+          )}
           <a
-            href={match.venueUrl}
+            href={WATCH_PARTY_VENUE.url}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center font-josefin text-sm tracking-wide text-gold underline-offset-4 hover:text-gold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
-            {match.venueLabel}
+            {WATCH_PARTY_VENUE.label}
           </a>
         </motion.div>
 
