@@ -95,6 +95,16 @@ export default function NavBar() {
                   </Link>
                 </li>
               ))}
+              {/* Desktop shows Join the Club as a header button; phones get it here */}
+              <li className="pt-4">
+                <Link
+                  href="/join"
+                  className="nav-cta w-full"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Join the Club
+                </Link>
+              </li>
             </ul>
           </motion.div>
         )}
