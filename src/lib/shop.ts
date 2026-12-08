@@ -3,8 +3,8 @@
 //   club apparel, made to order). Swagsta offers a link only, no embed or
 //   product feed, so the site links out.
 // - Match days only: scarves and limited-run club T-shirts, sold in person
-//   at Fibber Magee's and never online. Prices are from the November 2026
-//   club newsletter.
+//   at Fibber Magee's and never online. Prices are not shown on the site
+//   (removed Dec 7, 2026).
 //
 // Store facts and the featured items below come from the collection page
 // itself (checked Dec 7, 2026): made to order, designed and printed in the
@@ -48,9 +48,4 @@ export const featuredItems: FeaturedItem[] = [
       "https://swagsta.com/cdn/shop/files/11390-athletic_heather_a65e4016-ae6e-46b5-9a72-05ae46f76178.png",
     alt: "Grey T-shirt reading Arizona Spurs with the cockerel crest",
   },
-];
-
-export const matchdayItems = [
-  { name: "2026/27 scarf", cash: "$16", card: "$17" },
-  { name: "Limited-run club T-shirt", cash: "$25", card: "$26" },
 ];

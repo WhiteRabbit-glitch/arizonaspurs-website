@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import { SHOP_URL, featuredItems, matchdayItems } from "@/lib/shop";
+import { SHOP_URL, featuredItems } from "@/lib/shop";
 
 // Every Swagsta link opens in a new tab so visitors keep the club site open.
 const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -136,26 +136,6 @@ export default function ShopOptions() {
               className="h-auto w-full"
             />
           </div>
-
-          <table className="w-full max-w-[520px] font-josefin text-base text-spurs-navy">
-            <caption className="sr-only">Match day prices at Fibber Magee&apos;s</caption>
-            <thead>
-              <tr className="border-b border-spurs-navy/15 text-left text-xs uppercase tracking-[0.14em] text-spurs-navy/70">
-                <th scope="col" className="py-3 font-semibold">Item</th>
-                <th scope="col" className="py-3 font-semibold">Cash</th>
-                <th scope="col" className="py-3 font-semibold">Card</th>
-              </tr>
-            </thead>
-            <tbody>
-              {matchdayItems.map((item) => (
-                <tr key={item.name} className="border-b border-spurs-navy/10">
-                  <th scope="row" className="py-3 pr-4 text-left font-semibold">{item.name}</th>
-                  <td className="py-3 pr-4">{item.cash}</td>
-                  <td className="py-3">{item.card}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
 
           <Link
             href="/events"
