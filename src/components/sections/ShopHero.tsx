@@ -18,7 +18,7 @@ export default function ShopHero() {
           {...fadeUp(0.1)}
           className="fade-up fade-up-sm font-limelight text-5xl uppercase tracking-wide text-white md:text-6xl"
         >
-          Wear the Club
+          Wear Your Support
         </h1>
 
         <div
@@ -31,7 +31,7 @@ export default function ShopHero() {
           {...fadeUp(0.3)}
           className="fade-up fade-up-sm font-josefin text-base leading-relaxed tracking-wide text-white/70"
         >
-          Arizona Spurs gear online any time, or in person at Fibbers on matchday.
+          Purchase Arizona Spurs gear online and support the club.
         </p>
       </div>
     </section>

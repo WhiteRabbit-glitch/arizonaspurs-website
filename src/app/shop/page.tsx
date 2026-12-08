@@ -3,7 +3,7 @@ import ShopHero from "@/components/sections/ShopHero";
 import ShopOptions from "@/components/sections/ShopOptions";
 
 const description =
-  "Arizona Spurs club merch: tees and sweatshirts online through Swagsta, and scarves and club shirts at Fibber Magee's on matchdays.";
+  "Purchase Arizona Spurs gear online and support the club: officially licensed tees, sweatshirts and hoodies, made to order through Swagsta.";
 
 export async function generateMetadata(
   _props: unknown,

@@ -1,12 +1,14 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SHOP_URL, matchdayItems } from "@/lib/shop";
+import { ExternalLink } from "lucide-react";
+import { SHOP_URL, featuredItems } from "@/lib/shop";
+
+// Every Swagsta link opens in a new tab so visitors keep the club site open.
+const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export default function ShopOptions() {
   return (
-    <section aria-label="Ways to buy club merch" className="bg-white px-6 py-24">
-      <div className="mx-auto flex max-w-[900px] flex-col gap-20">
+    <section aria-label="Arizona Spurs store" className="bg-white px-6 py-24">
+      <div className="mx-auto flex max-w-[1000px] flex-col gap-20">
 
         {/* Online store */}
         <article
@@ -14,7 +16,7 @@ export default function ShopOptions() {
           className="grid grid-cols-1 items-center gap-10 border-t-2 border-gold pt-10 md:grid-cols-2"
         >
           <div className="order-2 md:order-1">
-            <p className="section-label mb-5 text-spurs-navy/70">Online</p>
+            <p className="section-label mb-5 text-spurs-navy/70">Online Store</p>
             <h2
               id="shop-online-heading"
               className="font-josefin text-3xl font-bold uppercase tracking-wide text-spurs-navy"
@@ -23,12 +25,14 @@ export default function ShopOptions() {
             </h2>
             <p className="mt-6 font-josefin text-base leading-relaxed text-near-black/75">
               Arizona Spurs tees, sweatshirts and hoodies in a range of club
-              designs. Swagsta prints each order and ships it to you, and the
-              apparel is officially licensed for Tottenham Hotspur supporters
-              clubs.
+              designs, officially licensed for Tottenham Hotspur supporters
+              clubs. Swagsta prints each order in 3 to 5 days and ships it to
+              your door.
             </p>
-            <a href={SHOP_URL} className="shop-cta mt-8">
+            <a href={SHOP_URL} {...newTab} className="shop-cta mt-8">
               Shop online at Swagsta
+              <ExternalLink size={16} aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
             </a>
             <p className="mt-3 font-josefin text-sm text-near-black/70">
               You&apos;ll check out on Swagsta&apos;s site.
@@ -47,76 +51,54 @@ export default function ShopOptions() {
           </div>
         </article>
 
-        {/* Matchday merch */}
-        <article
-          aria-labelledby="shop-matchday-heading"
-          className="flex flex-col gap-8 border-t-2 border-gold pt-10"
-        >
+        {/* A few designs from the store */}
+        <article aria-labelledby="shop-featured-heading" className="flex flex-col gap-10 border-t-2 border-gold pt-10">
           <div>
-            <p className="section-label mb-5 text-spurs-navy/70">At Fibbers</p>
+            <p className="section-label mb-5 text-spurs-navy/70">From the Store</p>
             <h2
-              id="shop-matchday-heading"
+              id="shop-featured-heading"
               className="font-josefin text-3xl font-bold uppercase tracking-wide text-spurs-navy"
             >
-              Scarves and Club Shirts
+              A Few Club Designs
             </h2>
-            <p className="mt-6 max-w-[620px] font-josefin text-base leading-relaxed text-near-black/75">
-              Our 2026/27 scarves and limited-run club shirts are sold on
-              matchdays. Ask a board member in the library at Fibber Magee&apos;s.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
-            <Image
-              src="/announcement-assets/arizona-spurs-limited-run-shirt.jpg"
-              alt="Navy limited-run Arizona Spurs T-shirt with the club crest on the front and To Dare Is To Do on the back"
-              width={973}
-              height={1406}
-              sizes="(min-width: 640px) 220px, 60vw"
-              className="mx-auto h-auto w-3/5 sm:w-full"
-            />
-          <Image
-            src="/images/shop/scarves-2026-27.jpg"
-            alt="Arizona Spurs 2026/27 scarf designs, one reading Arizona Spurs and one reading To Dare Is To Do"
-            width={1920}
-            height={454}
-            sizes="(min-width: 948px) 660px, 100vw"
-            className="h-auto w-full"
-          />
-          </div>
+          <ul className="grid grid-cols-2 gap-6 md:grid-cols-4" role="list">
+            {featuredItems.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  {...newTab}
+                  className="group flex flex-col gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spurs-navy"
+                >
+                  <div className="aspect-square overflow-hidden bg-cream">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      width={600}
+                      height={600}
+                      sizes="(min-width: 768px) 230px, 45vw"
+                      className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
+                  </div>
+                  <span className="font-josefin text-sm font-semibold uppercase tracking-[0.1em] text-spurs-navy group-hover:underline">
+                    {item.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
 
-          <table className="w-full max-w-[520px] font-josefin text-base text-spurs-navy">
-            <caption className="sr-only">Matchday prices</caption>
-            <thead>
-              <tr className="border-b border-spurs-navy/15 text-left text-xs uppercase tracking-[0.14em] text-spurs-navy/70">
-                <th scope="col" className="py-3 font-semibold">Item</th>
-                <th scope="col" className="py-3 font-semibold">Cash</th>
-                <th scope="col" className="py-3 font-semibold">Card</th>
-              </tr>
-            </thead>
-            <tbody>
-              {matchdayItems.map((item) => (
-                <tr key={item.name} className="border-b border-spurs-navy/10">
-                  <th scope="row" className="py-3 pr-4 text-left font-semibold">{item.name}</th>
-                  <td className="py-3 pr-4">{item.cash}</td>
-                  <td className="py-3">{item.card}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-
-          <Link
-            href="/events"
-            className="inline-flex min-h-11 items-center gap-2 self-start font-josefin text-sm font-semibold uppercase tracking-[0.12em] text-spurs-navy underline-offset-4 hover:text-gold hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spurs-navy"
-          >
-            See the next watch party
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <a href={SHOP_URL} {...newTab} className="shop-cta self-start">
+            See every design
+            <ExternalLink size={16} aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </article>
 
         <p className="text-center font-josefin text-xs uppercase tracking-[0.15em] text-spurs-navy/70">
-          Arizona Spurs is a 501(c)(7) nonprofit social club.
-          Merch sales go back into club operations and community initiatives.
+          Every purchase supports Arizona Spurs, a 501(c)(7) nonprofit social club.
         </p>
       </div>
     </section>
