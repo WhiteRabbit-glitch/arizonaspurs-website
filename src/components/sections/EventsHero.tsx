@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Calendar, MapPin } from "lucide-react";
-import { WATCH_PARTY_VENUE, type Match } from "@/lib/match";
+import { WATCH_PARTY_VENUE, fixtureSides, type Match } from "@/lib/match";
 
 function formatMatchDate(isoString: string, allDay: boolean) {
   const date = new Date(isoString);
@@ -21,6 +21,7 @@ const fadeUp = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
 export default function EventsHero({ match }: { match: Match | null }) {
   const when = match ? formatMatchDate(match.date, match.allDay) : null;
+  const [homeTeam, awayTeam] = match ? fixtureSides(match) : ["", ""];
 
   return (
     <section
@@ -64,13 +65,13 @@ export default function EventsHero({ match }: { match: Match | null }) {
               className="fade-up fade-up-sm flex flex-col items-center gap-4 md:flex-row md:gap-10"
             >
               <span className="font-limelight text-3xl uppercase tracking-wide text-white md:text-4xl">
-                Tottenham Hotspur
+                {homeTeam}
               </span>
               <span aria-hidden="true" className="font-josefin text-sm font-600 uppercase tracking-[0.25em] text-gold">
                 vs
               </span>
               <span className="font-limelight text-3xl uppercase tracking-wide text-white md:text-4xl">
-                {match.opponent}
+                {awayTeam}
               </span>
             </div>
 

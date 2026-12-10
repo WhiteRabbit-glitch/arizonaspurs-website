@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useReducedMotion, motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { WATCH_PARTY_VENUE, type Match } from "@/lib/match";
+import { WATCH_PARTY_VENUE, fixtureSides, type Match } from "@/lib/match";
 
 function formatMatchDate(isoString: string, allDay: boolean) {
   const date = new Date(isoString);
@@ -25,6 +25,7 @@ export default function NextMatch({ match }: { match: Match | null }) {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   const when = match ? formatMatchDate(match.date, match.allDay) : null;
+  const [homeTeam, awayTeam] = match ? fixtureSides(match) : ["", ""];
 
   return (
     <section
@@ -58,9 +59,9 @@ export default function NextMatch({ match }: { match: Match | null }) {
               transition={{ duration: 0.55, delay: 0.1 }}
               className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-center md:gap-10"
             >
-              {/* Home — Tottenham Hotspur */}
+              {/* Home side */}
               <span className="font-limelight text-3xl uppercase tracking-wide text-white md:text-4xl">
-                Tottenham Hotspur
+                {homeTeam}
               </span>
 
               {/* VS divider */}
@@ -71,9 +72,9 @@ export default function NextMatch({ match }: { match: Match | null }) {
                 vs
               </span>
 
-              {/* Opponent */}
+              {/* Away side */}
               <span className="font-limelight text-3xl uppercase tracking-wide text-white md:text-4xl">
-                {match.opponent}
+                {awayTeam}
               </span>
             </motion.div>
 

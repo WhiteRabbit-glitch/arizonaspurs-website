@@ -3,6 +3,7 @@ import EventsHero from "@/components/sections/EventsHero";
 import MatchSchedule from "@/components/sections/MatchSchedule";
 import VenueInfo from "@/components/sections/VenueInfo";
 import { fetchNextMatch, fetchUpcomingMatches } from "@/lib/gcal";
+import { fixtureSides } from "@/lib/match";
 
 export async function generateMetadata(
   _props: unknown,
@@ -33,7 +34,7 @@ export default async function EventsPage() {
     "@context": "https://schema.org",
     "@type": "SocialEvent",
     name: `Spurs Watch Party — ${match.opponent}`,
-    description: `Arizona Spurs watch party for Tottenham Hotspur vs ${match.opponent} (${match.competition}). Join us at Fibber Magee's Pub in Chandler, AZ.`,
+    description: `Arizona Spurs watch party for ${fixtureSides(match).join(" vs ")} (${match.competition}). Join us at Fibber Magee's Pub in Chandler, AZ.`,
     startDate: match.allDay ? match.date.slice(0, 10) : match.date,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",

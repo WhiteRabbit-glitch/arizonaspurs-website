@@ -62,6 +62,12 @@ function stripCompetitionPrefix(title: string): string {
   return m ? m[1] + m[2] : title;
 }
 
+// "⚽️ Hull City" -> "Hull City". The club calendar puts an emoji in front of
+// the home side's name, which would otherwise end up in the team name.
+function cleanTeamName(name: string): string {
+  return name.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+}
+
 // All-day events carry a bare date ("2026-12-14"). Read it as an Arizona
 // date, not midnight UTC, so it doesn't show as the evening before.
 function eventStart(start: GoogleCalendarEvent["start"]): { iso: string; allDay: boolean } {
@@ -81,19 +87,25 @@ export function parseEvent(event: GoogleCalendarEvent): Match | null {
   if (dashParts.length >= 2) {
     const m = dashParts[0].match(/^Spurs\s+vs\s+(.+)$/i);
     if (m) {
-      return { opponent: m[1].trim(), competition: dashParts[1].trim(), date, allDay, venueLabel, venueUrl };
+      // Our own format names no home side; treat it as a home game.
+      return { opponent: cleanTeamName(m[1]), isHome: true, competition: dashParts[1].trim(), date, allDay, venueLabel, venueUrl };
     }
   }
 
   // THFC fixture format: "Brentford v Tottenham Hotspur" or "Tottenham Hotspur vs Chelsea"
   const fixtureMatch = stripCompetitionPrefix(raw).match(/^(.+?)\s+vs?\.?\s+(.+)$/i);
   if (fixtureMatch) {
+    // Fixtures list the home side first: "Hull City v Tottenham Hotspur" is away.
     const [, a, b] = fixtureMatch;
-    const isTottenham = (s: string) => /tottenham|^spurs$/i.test(s.trim());
-    const opponent = isTottenham(a) ? b.trim() : isTottenham(b) ? a.trim() : null;
+    const home = cleanTeamName(a);
+    const away = cleanTeamName(b);
+    const isTottenham = (s: string) => /tottenham|^spurs$/i.test(s);
+    const isHome = isTottenham(home);
+    const opponent = isHome ? away : isTottenham(away) ? home : null;
     if (opponent) {
       return {
         opponent,
+        isHome,
         competition: competitionFor(raw, event.description),
         date,
         allDay,
